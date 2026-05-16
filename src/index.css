@@ -1,0 +1,153 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
+
+@theme {
+  --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", sans-serif;
+
+  --color-brand-red: #9e1a2a;
+  --color-brand-red-light: #c42d3e;
+  --color-brand-dark: #080a0f;
+  --color-brand-surface: #11141b;
+  --color-brand-border: #1f242d;
+}
+
+@layer base {
+  body {
+    background-color: #0d121d;
+    background-image: 
+      radial-gradient(circle at 80% 20%, #1a2333 0%, transparent 50%),
+      radial-gradient(circle at 0% 100%, #080a0f 0%, transparent 50%);
+    background-attachment: fixed;
+    @apply text-slate-200 font-sans antialiased selection:bg-brand-red/30;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    @apply font-display tracking-tight;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    @apply bg-brand-surface/80 backdrop-blur-md border border-brand-border rounded-xl;
+  }
+
+  .text-gradient {
+    @apply bg-clip-text text-transparent bg-linear-to-r from-white to-slate-400;
+  }
+
+  .metallic-logo {
+    @apply font-display font-black tracking-tighter italic;
+    background: linear-gradient(
+      to bottom,
+      #ffffff 0%,
+      #e2e8f0 40%,
+      #94a3b8 50%,
+      #475569 60%,
+      #94a3b8 100%
+    );
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 4px 6px rgba(0,0,0,0.4));
+    background-size: 100% 200%;
+    animation: shine 10s linear infinite;
+  }
+
+  @keyframes shine {
+    from { background-position: 0% 0%; }
+    to { background-position: 0% 200%; }
+  }
+
+  .bg-text-giant {
+    @apply absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 font-display font-black leading-none select-none pointer-events-none uppercase italic whitespace-nowrap text-center;
+    opacity: 0.1;
+    z-index: -5;
+    letter-spacing: -0.05em;
+  }
+
+  .metallic-base {
+    background: linear-gradient(135deg, #444 0%, #888 50%, #444 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 2px 4px rgba(0,0,0,0.3));
+    position: relative;
+  }
+
+  .metallic-spotlight {
+    background: linear-gradient(
+      135deg,
+      #999 0%,
+      #eee 20%,
+      #fff 40%,
+      #eee 60%,
+      #999 80%,
+      #fff 100%
+    );
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    filter: drop-shadow(0 0 15px rgba(255,255,255,0.3));
+  }
+
+  .metallic-gloss {
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(255,255,255,0.4) 45%,
+      rgba(255,255,255,0.2) 50%,
+      transparent 55%
+    );
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+
+  .perspective-2000 {
+    perspective: 2000px;
+  }
+
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  .depth-3d {
+    transform: translateZ(40px);
+    transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  .depth-inner {
+    transform: translateZ(70px);
+  }
+
+  .card-3d {
+    transform-style: preserve-3d;
+    transition: all 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+    border-bottom: 4px solid rgba(0,0,0,0.3);
+    border-right: 4px solid rgba(0,0,0,0.2);
+  }
+
+  .card-3d:hover {
+    transform: rotateX(8deg) rotateY(-8deg) translateY(-15px) translateZ(10px);
+    box-shadow: 
+      -30px 40px 70px rgba(0,0,0,0.6),
+      40px -40px 100px rgba(158, 26, 42, 0.2);
+    border-bottom: 6px solid rgba(0,0,0,0.4);
+    border-right: 6px solid rgba(0,0,0,0.3);
+  }
+
+  .btn-thick {
+    @apply relative transition-all duration-300 active:translate-y-1 active:shadow-none;
+    box-shadow: 0 6px 0 rgba(70, 10, 18, 1); /* Darker shade of brand-red */
+  }
+
+  .btn-thick:hover {
+    @apply -translate-y-1;
+    box-shadow: 0 8px 0 rgba(70, 10, 18, 1);
+  }
+
+  .btn-thick:active {
+    box-shadow: 0 2px 0 rgba(70, 10, 18, 1);
+  }
+}
