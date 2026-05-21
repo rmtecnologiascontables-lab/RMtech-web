@@ -1,6 +1,7 @@
 import { motion } from 'motion/react';
 import { useEffect, useState } from 'react';
 import { Bot, Sparkles } from 'lucide-react';
+import { useLanguage } from '../context/LanguageContext';
 
 interface SplashPageProps {
   onComplete: () => void;
@@ -8,6 +9,7 @@ interface SplashPageProps {
 }
 
 export default function SplashPage({ onComplete }: SplashPageProps) {
+  const { t } = useLanguage();
   const [phase, setPhase] = useState<'reveal' | 'logo' | 'exit'>('reveal');
   const [imageError, setImageError] = useState(false);
 
@@ -131,7 +133,7 @@ export default function SplashPage({ onComplete }: SplashPageProps) {
                 transition={{ duration: 1.5, delay: 2.5 }}
               />
               <span className="text-white font-display text-lg font-black tracking-[1.2em] italic uppercase">
-                Enterprise Intelligence
+                {t('Enterprise Intelligence', 'Inteligencia Empresarial')}
               </span>
             </div>
           </motion.div>
@@ -146,7 +148,7 @@ export default function SplashPage({ onComplete }: SplashPageProps) {
         onClick={onComplete}
         className="absolute bottom-10 right-10 text-white/50 text-[10px] uppercase tracking-widest border border-white/20 px-4 py-2 rounded-full backdrop-blur-sm transition-all"
       >
-        Skip Intro
+        {t('Skip Intro', 'Omitir Intro')}
       </motion.button>
 
       {/* Cinematic Fade Out */}
