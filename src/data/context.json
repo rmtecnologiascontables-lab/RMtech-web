@@ -1,0 +1,96 @@
+{
+  "empresa": {
+    "nombre": "RM Technologies Inc.",
+    "lema": "Engineering Intelligent Business Experiences / Ingeniería de Experiencias de Negocios Inteligentes",
+    "lema_es": "Ingeniería de Experiencias de Negocios Inteligentes",
+    "lema_en": "Engineering Intelligent Business Experiences",
+    "mision": "No solo creamos software; estructuramos ecosistemas. Cada solución está diseñada para resolver cuellos de botella operativos específicos mientras mantiene una seguridad de nivel empresarial.",
+    "mision_es": "No solo creamos software; estructuramos ecosistemas. Cada solución está diseñada para resolver cuellos de botella operativos específicos mientras mantiene una seguridad de nivel empresarial.",
+    "mision_en": "We do not just build software; we architect ecosystems. Each solution is designed to solve specific operational bottlenecks while maintaining enterprise-grade security.",
+    "historia": "Fundada en 2010 (equipo dedicado a la arquitectura de plataformas empresariales). En 2015 lanzó su plataforma transcontinental de gestión logística. En 2020 integró flujos de trabajo con IA. Hoy lidera la innovación con aplicaciones adaptables para empresas Fortune 500.",
+    "historia_es": "Fundada en 2010 (equipo dedicado a la arquitectura de plataformas empresariales). En 2015 lanzó su plataforma transcontinental de gestión logística. En 2020 integró flujos de trabajo con IA. Hoy lidera la innovación con aplicaciones adaptables para empresas Fortune 500.",
+    "historia_en": "Founded in 2010 with a team dedicated to enterprise platform architectures. Launched our transcontinental logistics management platform in 2015. Advanced AI-driven workflows integrated in 2020. Currently leading the industry with adaptive software applications for Fortune 500 enterprises."
+  },
+  "servicios": {
+    "erp": "Enterprise ERP: Centralized management systems designed to unify departments and automate complex workflows.",
+    "erp_es": "ERP Empresarial: Sistemas de gestión centralizados diseñados para unificar sus departamentos y automatizar flujos de trabajo complejos.",
+    "erp_en": "Enterprise ERP: Centralized management systems designed to unify departments and automate complex workflows.",
+    "crm": "Custom CRM Portals: Bespoke client management platforms that prioritize relationship depth and sales automation.",
+    "crm_es": "Portales CRM Personalizados: Plataformas de gestión de clientes a medida que priorizan la profundidad de la relación y la automatización de ventas.",
+    "crm_en": "Custom CRM Portals: Bespoke client management platforms that prioritize relationship depth and sales automation.",
+    "cloud": "Cloud Infrastructure: Scalable cloud architectures built for 99.9% uptime and global low-latency performance.",
+    "cloud_es": "Infraestructura en la Nube: Arquitecturas de nube escalables creadas para un tiempo de actividad del 99,9 % y un rendimiento global de baja latencia.",
+    "cloud_en": "Cloud Infrastructure: Scalable cloud architectures built for 99.9% uptime and global low-latency performance.",
+    "mobile": "Mobile Ecosystems: Native and cross-platform applications for every device.",
+    "mobile_es": "Ecosistemas Móviles: Aplicaciones móviles nativas y multiplataforma que extienden su negocio a cada dispositivo.",
+    "mobile_en": "Mobile Ecosystems: Native and cross-platform applications for every device.",
+    "security": "Security Auditing: Comprehensive security layers including penetration testing and zero-trust architecture.",
+    "security_es": "Auditoría de Seguridad: Capas de seguridad integrales que incluyen pruebas de penetración y arquitectura de confianza cero.",
+    "security_en": "Security Auditing: Comprehensive security layers including penetration testing and zero-trust architecture.",
+    "api": "API Integrations: Seamlessly connect your various services into a unified fabric.",
+    "api_es": "Integraciones API: Conecte sin problemas sus diversos servicios en un tejido de datos unificado y de alto rendimiento.",
+    "api_en": "API Integrations: Seamlessly connect your various services into a unified fabric."
+  },
+  "ventas": {
+    "norteamerica": {
+      "nombre": "Ana Elizabeth Reyna",
+      "puesto": "Sales Manager — North America SE",
+      "puesto_es": "Gerente de Ventas — Norteamérica SE",
+      "puesto_en": "Sales Manager — North America SE",
+      "correo": "ana.er-sales@rmtechnologies.com",
+      "telefono": "+1 (437) 477 4541"
+    },
+    "mexico": {
+      "nombre": "Mario Guerrero",
+      "puesto": "Sales — Mexico",
+      "puesto_es": "Ventas — México",
+      "puesto_en": "Sales — Mexico",
+      "correo": "mario.g-sales@rmtechnologies.com",
+      "telefono": "+52 1 845 108 7416"
+    }
+  },
+  "metodologia": {
+    "nombre": "Architecture First",
+    "nombre_es": "Arquitectura Primero",
+    "nombre_en": "Architecture First",
+    "fases": [
+      "01. Discovery & Audit: Deep mapping of existing systems and legacy constraints.",
+      "02. Schema Design: Data modeling optimized for high-throughput enterprise scale.",
+      "03. High-Availability Layer: Multi-region deployment strategies with instant failover."
+    ],
+    "fases_es": [
+      "01. Descubrimiento y Auditoría: Mapeo profundo de sistemas existentes y limitaciones heredadas.",
+      "02. Diseño de Esquema: Modelado de datos optimizado para escala empresarial de alto rendimiento.",
+      "03. Capa de Alta Disponibilidad: Estrategias de despliegue multiregión con recuperación instantánea."
+    ],
+    "fases_en": [
+      "01. Discovery & Audit: Deep mapping of existing systems and legacy constraints.",
+      "02. Schema Design: Data modeling optimized for high-throughput enterprise scale.",
+      "03. High-Availability Layer: Multi-region deployment strategies with instant failover."
+    ]
+  },
+  "sectores": {
+    "fintech_es": "FinTech: Tecnología Financiera. Plataformas seguras que manejan transacciones de alto volumen con precisión.",
+    "fintech_en": "FinTech: Financial Technology. Secure platforms handling high-volume transactions with precision.",
+    "salud_es": "Salud: Software Médico. Soluciones enfocadas en la privacidad de datos y eficiencia para proveedores de salud.",
+    "salud_en": "Healthcare: Medical Software. Solutions focused on data privacy and efficiency for healthcare providers.",
+    "logistica_es": "Logística: Soluciones de Cadena de Suministro. Seguimiento en tiempo real y optimización para el movimiento global de bienes.",
+    "logistica_en": "Logistics: Supply Chain Solutions. Real-time tracking and optimization for regional and global flow of goods.",
+    "retail_es": "Retail y E-commerce: Plataformas omnicanal diseñadas para convertir y retener clientes en un paisaje competitivo.",
+    "retail_en": "Retail & E-commerce: Omnichannel platforms built to convert and retain customers in a competitive landscape.",
+    "saas_es": "SaaS y Empresas: Herramientas internas y productos para clientes construidos para escalabilidad y deleite del usuario.",
+    "saas_en": "SaaS & Enterprise: Internal tools and customer products built for scale and user satisfaction.",
+    "manufactura_es": "Manufactura: Integraciones de IoT y fábricas inteligentes que optimizan las líneas de producción.",
+    "manufactura_en": "Manufacturing: IoT integrations and smart factories optimizing assembly line processes."
+  },
+  "historia_hitos": {
+    "2010_es": "Fundada: RM Technologies comenzó como un pequeño equipo dedicado a la arquitectura de plataformas empresariales.",
+    "2010_en": "Founded: RM Technologies started as a bespoke team dedicated to enterprise platform architecture.",
+    "2015_es": "Salto Global: Lanzamos nuestra primera plataforma de gestión logística transcontinental.",
+    "2015_en": "Global Leap: Launched our first transcontinental logistics management platform.",
+    "2020_es": "Nuevos Horizontes: Expansión a nuestra sede actual e integración de flujos de trabajo de desarrollo impulsados por IA.",
+    "2020_en": "New Horizons: Expansion to our current headquarters and integration of AI-driven development workflows.",
+    "hoy_es": "Líder en Innovación: Liderando el mercado con aplicaciones adaptables para empresas Fortune 500.",
+    "hoy_en": "Innovation Leader: Leading the market with adaptive applications for Fortune 500 enterprises."
+  }
+}
