@@ -15,6 +15,7 @@ import Contact from './components/Contact';
 import Footer from './components/Footer';
 import ScrollToTop from './components/ScrollToTop';
 import SplashPage from './components/SplashPage';
+import LittleTechBot from './components/LittleTechBot';
 
 import { LanguageProvider } from './context/LanguageContext';
 
@@ -39,6 +40,7 @@ export default function App() {
             </main>
             <Footer />
             <ScrollToTop />
+            <LittleTechBot />
           </div>
         )}
       </AnimatePresence>

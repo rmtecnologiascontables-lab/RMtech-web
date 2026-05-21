@@ -1,238 +1,285 @@
-import React, { useRef } from 'react';
-import { motion } from 'framer-motion';
-import { ArrowRight, Sparkles } from 'lucide-react';
-
+import { useRef, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Database, LayoutGrid, Cloud, X, Check, Calendar } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { MetallicSpotlightText } from './ui/metallic-spotlight-text';
-import TextCursorProximity from './ui/text-cursor-proximity';
+import ThreeBackground from './ThreeBackground';
 
 export default function Hero() {
   const { t } = useLanguage();
   const containerRef = useRef<HTMLDivElement>(null);
 
-  const headingStyles = {
-    transform: { from: "scale(1)", to: "scale(1.2)" },
-    color: { from: "#FFFFFF", to: "#9e1a2a" }
-  };
+  const services = [
+    {
+      id: 'erp',
+      title: t('Enterprise ERP', 'ERP Empresarial'),
+      description: t(
+        'Centralized management systems designed to unify your departments and automate complex workflows.',
+        'Sistemas de gestión centralizados diseñados para unificar sus departamentos y automatizar flujos de trabajo complejos.'
+      ),
+      icon: <Database className="text-[#9e1a2a]" size={24} />,
+      image: '/src/assets/images/enterprise_erp_1779319202827.png',
+      details: t(
+        'Unify finance, human resources, inventory, operations, and sales under a single source of truth. Our custom-designed ERP platforms eliminate communication siloes, reduce manual errors, and provide high-fidelity, real-time reporting. Seamlessly scale operations with optimized database structures and clean automated pipelines tailored for your exact operational bottlenecks.',
+        'Unifique finanzas, recursos humanos, inventario, operaciones y ventas bajo una sola fuente de verdad. Nuestras plataformas ERP diseñadas a medida eliminan los silos de comunicación, reducen los errores manuales y proporcionan informes en tiempo real de alta fidelidad. Escale sus operaciones sin problemas con estructuras de bases de datos optimizadas y canales automatizados limpios adaptados a sus cuellos de botella específicos.'
+      ),
+      bullets: [
+        t('Real-time Inventory & Audits', 'Control de Inventario y Auditorías en Tiempo Real'),
+        t('Automated Billing & Ledger', 'Facturación y Contabilidad Automatizada'),
+        t('Enterprise Roles & Governance Modules', 'Módulos de Gobernanza y Roles Empresariales'),
+        t('Custom Cross-Department Pipelines', 'Canales Personalizados entre Departamentos')
+      ]
+    },
+    {
+      id: 'crm',
+      title: t('Custom CRM Portals', 'Portales CRM Personalizados'),
+      description: t(
+        'Bespoke client management platforms that prioritize relationship depth and sales automation.',
+        'Plataformas de gestión de clientes a medida que priorizan la profundidad de la relación y la automatización de ventas.'
+      ),
+      icon: <LayoutGrid className="text-[#9e1a2a]" size={24} />,
+      image: '/src/assets/images/custom_crm_1779319219909.png',
+      details: t(
+        'Stop wrestling with rigid off-the-shelf CRM tools. Our custom CRM portals are designed to reflect your exact sales cycle and customer communication patterns. Track interaction history, automate routine follow-ups, and integrate secure customer portals so clients can download invoices, manage projects, or access support seamlessly. Built with high-security parameters to keep client data safe.',
+        'Deje de luchar con herramientas CRM prediseñadas y rígidas. Nuestros portales CRM personalizados están diseñados para reflejar exactamente su ciclo de ventas y patrones de comunicación con los clientes. Realice un seguimiento del historial de interacción, automatice los seguimientos de rutina e integre portales de clientes seguros para que puedan descargar facturas, gestionar proyectos o acceder a soporte sin problemas. Construido con altos parámetros de seguridad para mantener seguros los datos de sus clientes.'
+      ),
+      bullets: [
+        t('Interactive Sales Funnels', 'Embudos de Venta Interactivos'),
+        t('Secure Client Self-Service Panels', 'Paneles de Autoservicio Seguros para Clientes'),
+        t('AI-Powered Customer Activity Analytics', 'Análisis de Actividad de Clientes asistidos por IA'),
+        t('Omnichannel Messaging Sync', 'Sincronización de Mensajería Omnicanal')
+      ]
+    },
+    {
+      id: 'cloud',
+      title: t('Cloud Infrastructure', 'Infraestructura en la Nube'),
+      description: t(
+        'Scalable cloud architectures built for 99.9% uptime and global low-latency performance.',
+        'Arquitecturas de nube escalables creadas para un tiempo de actividad del 99,9 % y un rendimiento global de baja latencia.'
+      ),
+      icon: <Cloud className="text-[#9e1a2a]" size={24} />,
+      image: '/src/assets/images/cloud_infrastructure_1779319239265.png',
+      details: t(
+        'Architect resilient cloud environments optimized for maximum computing efficiency and enterprise-grade data protection. We engineer auto-resolving, secure load balancers, multi-region cloud setups, and lightning-fast database caching layers. Every deployment is managed with code to enable rapid replication, proactive security firewalls, and reliable daily backup systems.',
+        'Diseñe entornos de nube resilientes optimizados para la máxima eficiencia informática y protección de datos de nivel empresarial. Diseñamos balanceadores de carga seguros y de resolución automática, configuraciones de nube de múltiples regiones y capas de caché de bases de datos ultrarrápidas. Cada implementación se gestiona con código para permitir una replicación rápida, firewalls de seguridad proactivos y sistemas de backup diarios confiables.'
+      ),
+      bullets: [
+        t('Auto-Scaling Orchestration', 'Orquestación de Escalado Automático'),
+        t('Military-Grade Decoupled Security', 'Seguridad Desacoplada de Grado Militar'),
+        t('Multi-Region Live Replication', 'Replicación en Vivo en Múltiples Regiones'),
+        t('Continuous Server Integration & Deployments', 'Integración e Implementación Continua de Servidores')
+      ]
+    }
+  ];
 
-  const paragraphStyles = {
-    transform: { from: "scale(1)", to: "scale(1.1)" },
-    color: { from: "#94a3b8", to: "#FFFFFF" }
+  const [activeServiceId, setActiveServiceId] = useState<string | null>(null);
+  const activeService = services.find(s => s.id === activeServiceId) || null;
+
+  const handleOpenContact = () => {
+    setActiveServiceId(null);
+    // Smooth scroll to contact
+    const contactSection = document.getElementById('contact');
+    if (contactSection) {
+      contactSection.scrollIntoView({ behavior: 'smooth' });
+    }
   };
 
   return (
     <section 
       id="home" 
       ref={containerRef}
-      className="min-h-screen pt-20 overflow-hidden relative flex items-center justify-center cursor-default"
+      className="min-h-screen pt-24 pb-16 overflow-hidden relative flex items-center justify-center cursor-default isolate bg-[#080a0f] main-content-section"
     >
-      {/* Background Image with Overlay */}
-      <div className="absolute inset-0 -z-30">
-        <img 
-          src="https://images.unsplash.com/photo-1451187580459-43490279c0fa?auto=format&fit=crop&q=80&w=2072" 
-          alt="Background" 
-          className="w-full h-full object-cover opacity-20"
-        />
-        <div className="absolute inset-0 bg-linear-to-b from-brand-dark/90 via-brand-dark/70 to-brand-dark opacity-80" />
-      </div>
+      {/* 3D WebGL Particle Swarm & Cyber Grid Overlay Background */}
+      <ThreeBackground />
 
-      {/* Giant Background Text */}
-      <div className="bg-text-giant">
-        <MetallicSpotlightText 
-          text="RM TECHNOLOGIES" 
-          className="p-0 overflow-visible"
-          textClassName="text-[17vw] leading-none select-none"
-          spotlightRadius={500}
-        />
-      </div>
+      {/* Radiant Background Glows behind cards */}
+      <div className="absolute top-1/4 left-1/4 w-[600px] h-[600px] bg-brand-red/10 rounded-full blur-[140px] -z-22 opacity-40 pointer-events-none" />
+      <div className="absolute bottom-1/4 right-1/4 w-[600px] h-[600px] bg-cyan-500/5 rounded-full blur-[140px] -z-22 opacity-30 pointer-events-none" />
 
-      {/* Background Glow */}
-      <div className="absolute top-0 -left-20 w-[800px] h-[800px] bg-brand-red/10 rounded-full blur-[160px] -z-20 opacity-50" />
-      <div className="absolute bottom-0 -right-20 w-[800px] h-[800px] bg-blue-500/10 rounded-full blur-[160px] -z-20 opacity-50" />
-
-      <div className="w-full max-w-[1800px] mx-auto px-6 lg:px-16 py-20">
-        <div className="grid lg:grid-cols-[1.2fr_1fr] gap-12 lg:gap-24 items-center">
-          <motion.div
-            initial={{ opacity: 0, x: -100 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.2, delay: 0.2, ease: [0.16, 1, 0.3, 1] }}
-          >
-            <div className="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-red/10 border border-brand-red/20 text-brand-red text-sm font-bold mb-10 tracking-wide uppercase">
-              <Sparkles size={16} />
-              <span>{t('Next-Gen Enterprise Solutions', 'Soluciones Empresariales de Próxima Generación')}</span>
-            </div>
-            
-            <h1 className="text-5xl md:text-[96px] font-display font-black leading-[0.9] mb-10 tracking-tighter italic text-white flex flex-col items-start gap-1">
-              <TextCursorProximity
-                label={t('Custom', 'Aplicaciones')}
-                containerRef={containerRef}
-                styles={headingStyles}
-                radius={80}
-              />
-              <TextCursorProximity
-                label={t('Applications', 'Hechas')}
-                containerRef={containerRef}
-                styles={headingStyles}
-                radius={80}
-              />
-              <span className="text-gradient">
-                <TextCursorProximity
-                  label={t('Built Around', 'Exactamente Para')}
-                  containerRef={containerRef}
-                  styles={{
-                    ...headingStyles,
-                    color: { from: "#ffffff", to: "#9e1a2a" }
-                  }}
-                  radius={80}
-                />
-              </span>
-              <span className="text-brand-red">
-                <TextCursorProximity
-                  label={t('Your Business.', 'Tu Negocio.')}
-                  containerRef={containerRef}
-                  styles={{
-                    ...headingStyles,
-                    color: { from: "#9e1a2a", to: "#ffffff" }
-                  }}
-                  radius={80}
-                />
-              </span>
-            </h1>
-
-            <div className="text-xl text-slate-400 max-w-2xl mb-14 leading-relaxed font-light">
-              <TextCursorProximity
-                label={t(
-                  'We develop scalable, secure, and editable applications that adapt to your workflow — not the other way around.',
-                  'Desarrollamos aplicaciones escalables, seguras y editables que se adaptan a tu flujo de trabajo — no al revés.'
-                )}
-                containerRef={containerRef}
-                styles={paragraphStyles}
-                radius={50}
-              />
-            </div>
-
-            <div className="flex flex-wrap gap-6 perspective-2000">
-              <a 
-                href="#solutions"
-                className="btn-thick bg-brand-red hover:bg-brand-red-light text-white px-10 py-5 rounded-2xl text-xl font-extrabold transition-all shadow-2xl flex items-center gap-3 group preserve-3d"
-                id="hero-explore-button"
-              >
-                <span className="depth-3d">{t('Explore Solutions', 'Explorar Soluciones')}</span>
-                <ArrowRight size={24} className="depth-3d group-hover:translate-x-2 transition-transform" />
-              </a>
-              <button 
-                className="btn-thick border-4 border-brand-border bg-brand-surface/50 hover:bg-brand-surface text-slate-300 px-10 py-5 rounded-2xl text-xl font-extrabold transition-all shadow-xl preserve-3d"
-                id="hero-consult-button"
-                style={{ boxShadow: '0 6px 0 rgba(35, 40, 51, 1)' }}
-              >
-                <span className="depth-3d">{t('Schedule a Consultation', 'Agendar una Consulta')}</span>
-              </button>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 100 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.5, delay: 0.3, ease: [0.16, 1, 0.3, 1] }}
-            className="relative lg:ml-20 perspective-2000 preserve-3d"
-          >
-            {/* Logo Backdrop */}
-            <motion.div 
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 0.15, scale: 1 }}
-              transition={{ duration: 2, delay: 0.5 }}
-              className="absolute -top-20 -left-20 w-[140%] aspect-video -z-10 pointer-events-none blur-sm sm:blur-none"
+      <div className="w-full max-w-[1400px] mx-auto px-6 lg:px-12 py-8 relative z-10">
+        <div className="grid grid-cols-1 gap-12 lg:gap-14">
+          
+          {/* Upper Info Header Segment */}
+          <div className="max-w-4xl text-left">
+            <motion.h1
+              initial={{ opacity: 0, y: -20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.0, ease: [0.16, 1, 0.3, 1] }}
+              className="text-4xl md:text-[64px] font-sans font-extrabold leading-[1.05] text-white tracking-tight mb-6 specialized-title"
             >
-              <img 
-                src="https://ais-dev-jckytpbog3c2xhacd22cen-365918410066.us-east1.run.app/attachment/1778909579.173653000/blobstore/prod/makersuite/uploads/198c0c5ab209e53a05cb0c5a9a349edb9a5af181be3a069d83365a36ed394a99" 
-                alt="RM Technologies" 
-                className="w-full h-full object-contain filter brightness-150 saturate-50"
-              />
-            </motion.div>
+              {t('Specialized Digital Solutions.', 'Soluciones Digitales Especializadas.')}
+            </motion.h1>
 
-            {/* Desktop Workspace Background */}
-            <div className="absolute -inset-10 lg:-inset-20 bg-brand-surface/20 rounded-[3rem] blur-2xl -z-10" />
-            
-            {/* Secondary Desktop Monitor (Background Layer) */}
-            <motion.div
-              initial={{ opacity: 0, scale: 0.8 }}
-              animate={{ opacity: 0.4, scale: 1.1 }}
-              transition={{ delay: 0.4, duration: 1.5 }}
-              className="absolute -top-40 -right-20 w-[130%] aspect-[16/9] bg-[#12141a] rounded-[3rem] border-[12px] border-[#2d313d] shadow-[0_100px_200px_-50px_rgba(0,0,0,0.8)] -z-30 opacity-40 card-3d hidden xl:block preserve-3d"
-              style={{ transform: 'translateZ(-100px)' }}
+            <motion.p
+              initial={{ opacity: 0, y: 15 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 1.0, delay: 0.15, ease: [0.16, 1, 0.3, 1] }}
+              className="text-slate-300 text-sm md:text-[15px] leading-relaxed max-w-2xl font-sans font-light tracking-wide"
             >
-               <img 
-                src="https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=1600" 
-                alt="Secondary Monitor" 
-                className="w-full h-full object-cover opacity-30 rounded-[2.5rem]"
-              />
-               <div className="absolute inset-0 bg-linear-to-t from-brand-dark via-transparent to-transparent z-10" />
-            </motion.div>
+              {t(
+                "We don't just build software; we architect ecosystems. Each solution is engineered to solve specific operational bottlenecks while maintaining enterprise-grade security.",
+                "No solo creamos software; diseñamos ecosistemas. Cada solución está desarrollada para resolver cuellos de botella operativos específicos mientras se mantiene la seguridad de nivel empresarial."
+              )}
+            </motion.p>
+          </div>
 
-            {/* iMac / Monitor Mockup Simulation (The Tablet) */}
-            <div className="relative z-10 p-2 md:p-4 bg-[#1a1c23] rounded-[2rem] md:rounded-[3rem] border-[6px] md:border-[10px] border-[#2d313d] shadow-[0_50px_100px_-20px_rgba(0,0,0,0.9)] group card-3d preserve-3d" style={{ transform: 'translateZ(0px)' }}>
-               <div className="aspect-[16/10] rounded-xl md:rounded-[2rem] relative border border-white/5 preserve-3d">
-                  <motion.img 
-                    src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?auto=format&fit=crop&q=80&w=1400" 
-                    alt="RM Technologies Dashboard" 
-                    className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-1000 depth-3d rounded-xl md:rounded-[2rem]"
-                  />
-                  {/* Dashboard overlay */}
-                  <div className="absolute inset-0 bg-linear-to-tr from-brand-dark/40 via-transparent to-white/5 pointer-events-none z-10" />
-                  
-                  {/* Floating elements inside the monitor */}
-                  <div className="absolute top-4 md:top-8 right-4 md:right-8 flex gap-3 z-20 preserve-3d">
-                    <motion.div 
-                       className="w-10 h-10 md:w-14 md:h-14 rounded-full bg-brand-red/90 backdrop-blur-md border border-white/20 shadow-xl flex items-center justify-center depth-inner"
-                       animate={{ y: [0, -10, 0] }}
-                       transition={{ duration: 3, repeat: Infinity, ease: "easeInOut" }}
-                    >
-                       <Sparkles size={20} className="text-white" />
-                    </motion.div>
-                    <motion.div 
-                       className="w-10 h-10 md:w-14 md:h-14 rounded-full bg-blue-500/90 backdrop-blur-md border border-white/20 shadow-xl depth-inner"
-                       animate={{ y: [0, 10, 0] }}
-                       transition={{ duration: 4, repeat: Infinity, ease: "easeInOut", delay: 0.5 }}
-                    />
+          {/* Central Service Cards Grid (3 glassmorphism cards layout) */}
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6 lg:gap-8 mt-4 services-grid">
+            {services.map((service, index) => (
+              <motion.div
+                key={service.id}
+                initial={{ opacity: 0, y: 40 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.2 + index * 0.1, ease: [0.16, 1, 0.3, 1] }}
+                whileHover={{ y: -6 }}
+                onClick={() => setActiveServiceId(service.id)}
+                className="group relative p-7 md:p-8 bg-[#0f131c]/70 border border-[#9e1a2a]/25 hover:border-[#9e1a2a]/60 hover:bg-[#151a26]/85 rounded-[1rem] shadow-[0_12px_44px_rgba(0,0,0,0.6),0_0_15px_rgba(158,26,42,0.08)] hover:shadow-[0_12px_44px_rgba(0,0,0,0.7),0_0_25px_rgba(158,26,42,0.22)] backdrop-blur-md transition-all duration-300 overflow-hidden cursor-pointer"
+              >
+                {/* Subtle corner light reflection highlight */}
+                <div className="absolute top-0 right-0 w-24 h-24 bg-gradient-to-tr from-transparent via-[#9e1a2a]/5 to-[#9e1a2a]/10 rounded-bl-full pointer-events-none transition-opacity duration-500 opacity-60 group-hover:opacity-100" />
+                
+                <div className="relative z-10 flex flex-col h-full justify-between">
+                  <div>
+                    {/* Database, LayoutGrid or Cloud Icon Frame */}
+                    <div className="mb-6 inline-flex p-3 rounded-lg bg-[#080d15] border border-white/5 ring-1 ring-white/5 group-hover:border-[#9e1a2a]/30 transition-colors">
+                      {service.icon}
+                    </div>
+                    
+                    <h3 className="text-[17px] font-sans font-bold text-white mb-3 group-hover:text-amber-500 transition-colors tracking-wide">
+                      {service.title}
+                    </h3>
+                    
+                    <p className="text-slate-400 text-[12.5px] leading-relaxed font-sans font-light">
+                      {service.description}
+                    </p>
+
+                    <div className="mt-5 text-[11px] font-semibold text-brand-red group-hover:text-amber-500 flex items-center gap-1.5 transition-colors">
+                      <span>{t('Learn More', 'Saber Más')}</span>
+                      <span>→</span>
+                    </div>
                   </div>
-               </div>
-               {/* Monitor Base Simulation */}
-               <div className="absolute -bottom-1 left-1/2 -translate-x-1/2 w-48 h-2 bg-[#2d313d]/60 blur-md rounded-full shadow-[0_0_20px_rgba(0,0,0,1)]" />
-            </div>
+                </div>
+              </motion.div>
+            ))}
+          </div>
 
-            {/* Mobile Mockup Simulation */}
+        </div>
+      </div>
+
+      {/* Explanatory Popup Modals with Framer Motion Integration */}
+      <AnimatePresence>
+        {activeService && (
+          <div className="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 md:p-10 select-none">
+            {/* Backdrop Blur overlay */}
             <motion.div
-              initial={{ y: 80, x: -30, opacity: 0 }}
-              animate={{ y: 0, x: 0, opacity: 1 }}
-              transition={{ delay: 0.8, duration: 1 }}
-              className="absolute -bottom-10 md:-bottom-20 -left-6 md:-left-20 w-40 md:w-64 aspect-[9/19] p-2 md:p-3.5 bg-[#0c0d12] rounded-[2rem] md:rounded-[3.5rem] border-[4px] md:border-[8px] border-[#2d313d] shadow-[0_30px_60px_-10px_rgba(0,0,0,0.8)] z-20 hidden sm:block card-3d preserve-3d"
-              style={{ transform: 'translateZ(100px)' }}
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              onClick={() => setActiveServiceId(null)}
+              className="absolute inset-0 bg-black/85 backdrop-blur-md cursor-pointer"
+            />
+
+            {/* Modal Glass Container */}
+            <motion.div
+              initial={{ scale: 0.92, y: 30, opacity: 0 }}
+              animate={{ scale: 1, y: 0, opacity: 1 }}
+              exit={{ scale: 0.92, y: 30, opacity: 0 }}
+              transition={{ type: 'spring', damping: 24, stiffness: 220 }}
+              className="relative w-full max-w-4xl bg-[#0b0e14]/95 border border-[#9e1a2a]/35 rounded-2xl shadow-[0_24px_60px_rgba(0,0,0,0.9),0_0_35px_rgba(158,26,42,0.18)] overflow-hidden z-10 max-h-[90vh] md:max-h-auto overflow-y-auto"
             >
-              <div className="w-full h-full rounded-[1.8rem] md:rounded-[3rem] relative border border-white/10 ring-1 ring-white/5 preserve-3d">
-                <img 
-                  src="https://images.unsplash.com/photo-1555774698-0b77e0d5fac6?auto=format&fit=crop&q=80&w=600" 
-                  alt="RM Technologies Mobile" 
-                  className="w-full h-full object-cover depth-3d scale-110 rounded-[1.6rem] md:rounded-[2.8rem]"
-                />
-                <div className="absolute top-0 inset-x-0 h-4 md:h-8 bg-black/80 backdrop-blur-sm flex justify-center items-center z-10">
-                  <div className="w-10 md:w-20 h-1 md:h-1.5 bg-[#1a1c23] rounded-full" />
+              {/* Top gradient highlight banner */}
+              <div className="h-1 bg-gradient-to-r from-[#9e1a2a] via-amber-500 to-cyan-500 w-full" />
+
+              {/* Close Button */}
+              <button
+                onClick={() => setActiveServiceId(null)}
+                className="absolute top-4 right-4 bg-white/5 hover:bg-white/10 text-slate-300 hover:text-white p-2 rounded-xl transition-all duration-200 z-10 cursor-pointer border border-white/5 hover:border-white/10"
+                aria-label={t('Close Modal', 'Cerrar Ventana')}
+              >
+                <X size={18} />
+              </button>
+
+              <div className="grid grid-cols-1 md:grid-cols-12">
+                {/* 1. Left side 3D System representation image */}
+                <div className="md:col-span-5 relative h-56 md:h-auto min-h-[220px] md:min-h-[440px] bg-slate-950 overflow-hidden border-b md:border-b-0 md:border-r border-[#9e1a2a]/20">
+                  <div className="absolute inset-0 bg-gradient-to-t md:bg-gradient-to-r from-transparent via-[#0b0e14]/40 to-[#0b0e14]" />
+                  <img
+                    src={activeService.image}
+                    alt={activeService.title}
+                    referrerPolicy="no-referrer"
+                    className="w-full h-full object-cover opacity-80"
+                  />
+                  {/* Subtle Tech Stamp Overlay on bottom-left corner of image */}
+                  <div className="absolute bottom-4 left-4 font-mono text-[9px] text-cyan-400/65 flex items-center gap-1 bg-[#0b0e14]/85 px-2 py-1 rounded-sm border border-white/5">
+                    <span className="w-1.5 h-1.5 bg-cyan-400 rounded-full animate-ping" />
+                    <span>SYSTEM_INFRA // INTEGRATED</span>
+                  </div>
+                </div>
+
+                {/* 2. Right side info details */}
+                <div className="md:col-span-7 p-6 sm:p-8 md:p-10 flex flex-col justify-between">
+                  <div>
+                    {/* Header: icon & path label */}
+                    <div className="flex items-center gap-3 mb-4">
+                      <div className="p-2 bg-[#080d15] border border-white/5 rounded-lg">
+                        {activeService.icon}
+                      </div>
+                      <span className="font-mono text-[11px] text-amber-500 tracking-wider uppercase font-medium">
+                        RM TECHNOLOGIES // {activeService.id}
+                      </span>
+                    </div>
+
+                    {/* Title */}
+                    <h2 className="text-2xl sm:text-3xl font-sans font-extrabold text-white mb-4 tracking-tight">
+                      {activeService.title}
+                    </h2>
+
+                    {/* Short & detailed descriptions */}
+                    <p className="text-amber-500/90 text-sm font-medium mb-3 leading-relaxed">
+                      {activeService.description}
+                    </p>
+
+                    <p className="text-slate-300 text-[13px] leading-relaxed mb-6 font-light">
+                      {activeService.details}
+                    </p>
+
+                    {/* Key features checklist */}
+                    <div className="space-y-2.5 mb-8">
+                      <span className="text-[11px] font-mono text-slate-400 uppercase tracking-widest block mb-2.5">
+                        {t('Performance Milestones', 'Especificaciones Tecnológicas')}
+                      </span>
+                      {activeService.bullets.map((bullet) => (
+                        <div key={bullet} className="flex items-start gap-2.5 text-xs text-slate-200">
+                          <Check className="w-4 h-4 text-cyan-400 shrink-0 mt-0.5" />
+                          <span className="font-sans font-light">{bullet}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  {/* Actions Bar */}
+                  <div className="flex flex-col sm:flex-row gap-3 pt-6 border-t border-white/5">
+                    <button
+                      onClick={handleOpenContact}
+                      className="flex-1 bg-gradient-to-r from-[#9e1a2a] to-[#c42d3e] hover:from-[#c42d3e] hover:to-[#da3e50] text-white font-bold text-xs py-3 px-5 rounded-xl cursor-pointer hover:shadow-lg hover:shadow-brand-red/20 active:scale-[0.98] transition-all flex items-center justify-center gap-2"
+                    >
+                      <Calendar size={14} />
+                      <span>{t('Schedule Integration Inquiry', 'Agendar Consulta de Integración')}</span>
+                    </button>
+                    <button
+                      onClick={() => setActiveServiceId(null)}
+                      className="sm:w-32 border border-white/10 hover:border-white/20 bg-white/5 hover:bg-white/10 text-white font-semibold text-xs py-3 rounded-xl cursor-pointer active:scale-[0.98] transition-all text-center"
+                    >
+                      {t('Close', 'Cerrar')}
+                    </button>
+                  </div>
+
                 </div>
               </div>
             </motion.div>
-
-            {/* Floating Star Element */}
-            <motion.div
-              animate={{ rotate: 360 }}
-              transition={{ duration: 24, repeat: Infinity, ease: "linear" }}
-              className="absolute -bottom-10 -right-10 text-white/5 pointer-events-none hidden lg:block"
-            >
-              <Sparkles size={160} strokeWidth={0.5} />
-            </motion.div>
-          </motion.div>
-        </div>
-      </div>
+          </div>
+        )}
+      </AnimatePresence>
     </section>
   );
 }

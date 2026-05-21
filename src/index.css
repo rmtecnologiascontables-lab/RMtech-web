@@ -1,5 +1,5 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
 @import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap');
 
 @theme {
   --font-sans: "Inter", ui-sans-serif, system-ui, sans-serif;
@@ -151,3 +151,79 @@
     box-shadow: 0 2px 0 rgba(70, 10, 18, 1);
   }
 }
+
+/* ========================================== */
+/* AJUSTES EXCLUSIVOS PARA MÓVILES (MÁX 768px)*/
+/* ========================================== */
+@media (max-width: 768px) {
+  
+  /* 1. Proteger el Fondo de Partículas (Muestra Parcial) */
+  #canvas-3d-container, #particles-container {
+    position: fixed !important; /* Mantiene el enjambre de fondo sin importar el scroll */
+    height: 100vh !important;
+    width: 100% !important;
+    transform: scale(1.2); /* Amplía un poco para que se vea parcial y espectacular sin aplastarse */
+    pointer-events: none; /* Evita que bloquee los clics en los textos de abajo */
+  }
+
+  /* 2. Rediseño del Chatbox para Celulares (Evita bloquear el 50%) */
+  #chatbox-window {
+    width: 90% !important; /* Se adapta al ancho del celular */
+    height: 65vh !important; /* No toma toda la pantalla */
+    right: 5% !important;
+    left: 5% !important;
+    bottom: 84px !important; /* Posición visible óptima en móviles */
+  }
+
+  /* 3. El trigger de Little Tech en Móvil (Más compacto) */
+  #little-tech-trigger {
+    right: 15px !important;
+    bottom: 20px !important; /* Separado del botón Back to Top */
+    width: auto !important;
+    max-width: 120px !important;
+    padding: 8px !important;
+  }
+  
+  /* Ocultar el globo de texto largo en celular para liberar espacio */
+  #little-tech-trigger > p {
+    display: none !important; 
+  }
+  
+  /* Hacer la caja de imagen del robot más pequeña */
+  #little-tech-trigger > div:first-of-type {
+    height: 60px !important;
+  }
+
+  /* Hacer el icono SVG de Little Tech un poco más pequeño en celular */
+  #little-tech-trigger svg {
+    width: 60px !important;
+    height: 60px !important;
+  }
+
+  /* Compactar el botón CTA en móvil */
+  #little-tech-trigger > div:last-child {
+    padding: 4px 6px !important;
+    font-size: 10px !important;
+    margin-top: 4px !important;
+  }
+
+  /* 4. Ajuste de Contenido Real y Textos (Evita el efecto "Header Atrapado") */
+  .main-content-section { 
+    padding-top: 100px !important; /* Espacio para que el Navbar no tape el título */
+    padding-bottom: 80px !important;
+  }
+
+  h1, .specialized-title {
+    font-size: 2.2rem !important; /* Reduce el tamaño del título para que no rompa filas */
+    line-height: 1.2 !important;
+  }
+
+  /* Las tarjetas se apilan una debajo de otra de forma natural */
+  .services-grid {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 20px !important;
+    padding: 0 15px !important;
+  }
+}
+

@@ -7,7 +7,8 @@ export default function ScrollToTop() {
 
   useEffect(() => {
     const toggleVisibility = () => {
-      if (window.pageYOffset > 300) {
+      // Show immediately if scrolled down slightly to allow easy navigation
+      if (window.scrollY > 200) {
         setIsVisible(true);
       } else {
         setIsVisible(false);
@@ -29,15 +30,18 @@ export default function ScrollToTop() {
     <AnimatePresence>
       {isVisible && (
         <motion.button
-          initial={{ opacity: 0, scale: 0.5, y: 20 }}
+          initial={{ opacity: 0, scale: 0.8, y: 15 }}
           animate={{ opacity: 1, scale: 1, y: 0 }}
-          exit={{ opacity: 0, scale: 0.5, y: 20 }}
+          exit={{ opacity: 0, scale: 0.8, y: 15 }}
           onClick={scrollToTop}
-          className="fixed bottom-8 right-8 z-[60] bg-brand-red hover:bg-brand-red-light text-white p-3 rounded-full shadow-2xl shadow-brand-red/40 transition-all active:scale-90"
-          aria-label="Scroll to top"
+          className="fixed bottom-6 right-6 z-50 flex items-center gap-2.5 bg-[#441118]/90 hover:bg-[#5c1621]/95 text-white pl-4.5 pr-2.5 py-1.5 rounded-xl text-[12px] font-sans font-bold shadow-[0_12px_24px_rgba(0,0,0,0.5)] border border-brand-red/20 active:scale-95 transition-all duration-300 cursor-pointer select-none"
+          aria-label="Volver arriba"
           id="scroll-to-top-button"
         >
-          <ArrowUp size={24} strokeWidth={3} />
+          <span>Back to Top</span>
+          <div className="bg-[#9e1a2a] w-6 h-6 rounded-full flex items-center justify-center text-white shadow-inner">
+            <ArrowUp size={12} strokeWidth={3} />
+          </div>
         </motion.button>
       )}
     </AnimatePresence>
